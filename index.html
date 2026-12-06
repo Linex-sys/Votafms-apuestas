@@ -219,6 +219,13 @@ function btH(b,ab,adm){const o=BOPEN[b.id],reveal=!ab||adm;
  +R.map(t=>{const own=U&&t.uid===U.uid,show=reveal||own,n=(P.find(x=>x[0]===t.side)||[0,'?'])[1],
   res=t.st==='won'?`<span class="ok">+${num(t.pay)}</span>`:t.st==='lost'?`<span class="ko">-${num(t.m)}</span>`:t.st==='void'?'<span class="mu">↩</span>':'';
   return `<div class="btr"><span class="bu">${esc(t.u||'Usuario')}${own?' <i>(tú)</i>':''}</span>${show?`<span class="bs">${esc(n)}</span><span class="bm">🪙 ${num(t.m)}</span>${res}`:'<span class="bs mu">🎟 apostó</span>'}</div>`}).join('')+'</div>'}
+async function borrar(id){const b=BAT.find(x=>x.id===id);if(!b)return;err='';msg='';
+ try{
+  if(b.st==='abierta'||b.st==='cerrada'){const qs=await getDocs(query(collection(db,'ap_bets'),where('bid','==',id),where('st','==','open')));
+   if(qs.size){err='Esta batalla tiene '+qs.size+' apuesta(s) abierta(s). Primero toca «Anular y devolver monedas» o dale ganador.';return draw()}}
+  if(!confirm('¿Eliminar esta batalla para siempre? Desaparece de todas las listas.'))return;
+  await deleteDoc(doc(db,'ap_bat',id));delete BOPEN[id];delete BTR[id];msg='✓ Batalla eliminada'}
+ catch(e){err='No se pudo eliminar ('+(e.code||'error')+').'}draw()}
 /* ---------- pantalla ---------- */
 function cardH(b,adm){const my=MYB[b.id],P=sides(b),mx=Math.max(...P.map(x=>x[2])),mn=Math.min(...P.map(x=>x[2])),ab=b.st==='abierta'&&!(b.cierra&&Date.now()>b.cierra),sl=SEL[b.id]||{};
  const pill=b.st==='abierta'?(ab?'<span class="pill">🟢 ABIERTA'+(b.cierra?' · <span data-t="'+b.cierra+'"></span>':'')+'</span>':'<span class="pill c">⏳ TIEMPO AGOTADO</span>'):b.st==='cerrada'?'<span class="pill c">🔒 CERRADA · EN CURSO</span>':b.st==='fin'?'<span class="pill f">🏁 FINALIZADA</span>':'<span class="pill f">↩ ANULADA</span>';
@@ -236,7 +243,7 @@ function cardH(b,adm){const my=MYB[b.id],P=sides(b),mx=Math.max(...P.map(x=>x[2]
  if(adm){const x=b.st;ad=`<div class="tk" style="margin-top:10px;border-color:var(--bd);background:#0a160e"><div class="row"><input id="pc${b.id}" type="number" value="${b.pa}" ${x==='fin'||x==='anulada'?'disabled':''}><button class="b s" style="margin:4px 0" onclick="savePct('${b.id}')" ${x==='fin'||x==='anulada'?'disabled':''}>Guardar % de ${esc(b.a)}</button></div>`
   +(x==='abierta'?`<button class="b s" onclick="cerrar('${b.id}')">🔒 Cerrar apuestas (en curso)</button>`:'')
   +(x==='cerrada'?`<button class="b s" onclick="reabrir('${b.id}')">🟢 Reabrir 5 min</button><button class="b" onclick="fin('${b.id}','a')">🏆 Ganó ${esc(b.a)}</button><button class="b" onclick="fin('${b.id}','b')">🏆 Ganó ${esc(b.b)}</button>${b.emp?`<button class="b" onclick="fin('${b.id}','e')">🤝 Empate</button>`:''}`:'')
-  +(x==='abierta'||x==='cerrada'?`<button class="b r" onclick="fin('${b.id}','void')">↩ Anular y devolver monedas</button>`:'')+'</div>'}
+  +(x==='abierta'||x==='cerrada'?`<button class="b r" onclick="fin('${b.id}','void')">↩ Anular y devolver monedas</button>`:'')+`<button class="b r" onclick="borrar('${b.id}')">🗑 Eliminar batalla</button></div>`}
  return `<div class="card"><div class="ch"><span class="dot" style="background:${lc(b.lg)}">${esc((b.lg||'?').replace(/^FMS /,'').slice(0,2).toUpperCase())}</span><b>${esc(b.lg)}</b>${pill}</div>${row}${bar}${bot}${btH(b,ab,adm)}${ad}</div>`}
 function draw(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&document.getElementById('app').contains(ae)){pend=true;return}pend=false;
  const el=document.getElementById('app');
@@ -257,5 +264,5 @@ setInterval(tick,1000);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))draw()},150));
 const out=()=>{if(confirm('¿Salir de tu cuenta?'))signOut(auth)};
 const setT=t=>{tab=t;msg='';err='';draw()},setF=f=>{filt=f;draw()};
-Object.assign(window,{dr,drUpd,drPct,drPre,drEmp,ver,pick,setM,chip,bet,unbet,crear,cerrar,reabrir,savePct,fin,out,setT,setF});
+Object.assign(window,{borrar,dr,drUpd,drPct,drPre,drEmp,ver,pick,setM,chip,bet,unbet,crear,cerrar,reabrir,savePct,fin,out,setT,setF});
 </script></body></html>
