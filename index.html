@@ -3,47 +3,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VotaFMS · Apuestas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
 <style>
-:root{--bg:#07110b;--cd:#0d1d13;--bd:#1f5a36;--ac:#22c55e;--go:#facc15;--tx:#f1f5f2;--mu:#9bb0a3;--rd:#ef4444}
+:root{--bg:#0a0414;--cd:#150a26;--bd:#3b2470;--ac:#22c55e;--go:#facc15;--tx:#f6f2ff;--mu:#a99bc9;--rd:#ef4444;--pk:#ec4899;--vi:#8b5cf6;--dsp:Anton,Impact,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 90px}
-#app{max-width:560px;margin:0 auto;padding:12px}
-h1,h2,.hd{font-family:Impact,'Arial Narrow',sans-serif;letter-spacing:.5px;text-transform:uppercase}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.top .lg{font:italic 900 24px Impact,sans-serif;color:var(--ac);flex:1}
-.coin{background:#1c1704;border:1px solid #8a6d0b;color:var(--go);padding:6px 12px;border-radius:99px;font-weight:800}
-.ban{border-radius:20px;padding:16px 18px;background:linear-gradient(110deg,#7c3aed,#db2777 55%,#f59e0b);margin-bottom:12px}
-.ban b{font-size:26px;display:block}.ban span{font-size:13px;opacity:.95}
+html{background:var(--bg)}
+body{margin:0;color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 0 100px;min-height:100vh;
+background:radial-gradient(90% 50% at 0% 0%,rgba(139,92,246,.40),transparent 60%),radial-gradient(80% 45% at 100% 8%,rgba(236,72,153,.30),transparent 60%),radial-gradient(90% 50% at 50% 110%,rgba(245,158,11,.22),transparent 60%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+#app{position:relative;max-width:560px;margin:0 auto;padding:14px}
+h1,h2,.hd{font-family:var(--dsp);font-weight:400;letter-spacing:1.5px;text-transform:uppercase}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top .lg{font:400 28px var(--dsp);letter-spacing:2px;flex:1;background:linear-gradient(90deg,#fde047,#fb7185,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.6))}
+.coin{background:linear-gradient(180deg,#3a2a07,#1c1304);border:2px solid #f59e0b;color:var(--go);padding:7px 14px;border-radius:99px;font-weight:900;box-shadow:0 0 18px rgba(245,158,11,.45);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(250,204,21,.8)}}
+.ban{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px 20px;margin-bottom:14px;text-align:center;border:2px solid rgba(255,255,255,.22);
+background:radial-gradient(100% 90% at 10% 0%,#7c3aed,transparent 60%),radial-gradient(100% 90% at 100% 30%,#db2777,transparent 60%),radial-gradient(120% 100% at 50% 130%,#f59e0b,transparent 60%),#14061f;box-shadow:0 22px 50px rgba(124,58,237,.45)}
+.ban:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 14px,transparent 14px 30px)}
+.ban>*{position:relative}
+.ban b{display:block;font:400 clamp(44px,14vw,70px)/1 var(--dsp);letter-spacing:3px;text-transform:uppercase;background:linear-gradient(180deg,#fff 20%,#fde047 60%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(250,204,21,.45));animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.ban span{display:block;margin-top:8px;font-size:14px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.dc{position:absolute!important;width:44px;opacity:.95;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.dc.d1{left:5%;top:14%;animation:fl 4s ease-in-out infinite}.dc.d2{right:5%;top:10%;width:36px;animation:fl 5s ease-in-out -1s infinite reverse}.dc.d3{right:14%;bottom:8%;width:30px;animation:sp 7s linear infinite}.dc.d4{left:12%;bottom:9%;width:28px;animation:fl 4.5s ease-in-out -2s infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(14deg)}0%,100%{transform:translateY(0) rotate(-12deg)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tick{overflow:hidden;white-space:nowrap;border-radius:14px;background:#190f00;border:1px solid rgba(250,204,21,.45);margin-bottom:14px;padding:9px 0}
+.tick div{display:inline-block;padding-left:100%;font-weight:900;font-size:12.5px;letter-spacing:1px;color:#fde047;text-transform:uppercase;animation:tk 22s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.st{background:var(--cd);border:1px solid #3a3210;border-radius:16px;padding:12px;text-align:center}
-.st b{font-size:26px;display:block}.st small{color:var(--mu)}
-.sec{display:inline-block;background:var(--go);color:#1a1300;font:italic 900 17px Impact,sans-serif;padding:6px 14px;margin:14px 0 8px;transform:skewX(-8deg);text-transform:uppercase}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px}
-.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;flex:none}
-.pill{margin-left:auto;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:#16301f}
-.pill.c{background:#3a2a07;color:var(--go)}.pill.f{background:#222;color:var(--mu)}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.st{background:linear-gradient(180deg,rgba(250,204,21,.16),rgba(0,0,0,.25));border:1.5px solid rgba(250,204,21,.4);border-radius:18px;padding:12px;text-align:center}
+.st b{font:400 32px var(--dsp);letter-spacing:1px;display:block}.st small{color:var(--mu);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.sec{display:inline-block;background:var(--go);color:#1a1300;font:400 18px var(--dsp);letter-spacing:1px;padding:6px 14px;margin:14px 0 8px;transform:skewX(-8deg);text-transform:uppercase}
+.card{position:relative;background:linear-gradient(180deg,rgba(139,92,246,.14),transparent 45%),var(--cd);border:1.5px solid var(--bd);border-radius:24px;padding:14px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.45);animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ch>b{font:400 17px var(--dsp);letter-spacing:1px;text-transform:uppercase}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;flex:none;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 14px currentColor}
+.pill{margin-left:auto;font-size:12px;font-weight:900;padding:6px 11px;border-radius:99px;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.6);color:#86efac}
+.pill.c{background:rgba(250,204,21,.15);border-color:rgba(250,204,21,.6);color:var(--go)}.pill.f{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--mu)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch}
 .vs.t3{grid-template-columns:1fr 1fr 1fr}.vs.t3 .mid{display:none}
-.mid{align-self:center;font-weight:900;color:var(--mu)}
-.sd{border:2px solid transparent;border-radius:16px;background:#14241a;padding:10px 6px;text-align:center;cursor:pointer;color:var(--tx);font:inherit}
-.sd.on{border-color:var(--go)}.sd.win{border-color:var(--ac);background:#0f3a1d}.sd:disabled{cursor:default;opacity:.85}
-.av{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font:900 20px sans-serif;background:linear-gradient(135deg,#f97316,#fb923c);color:#fff}
-.nm{background:linear-gradient(#fde047,#eab308);color:#1a1300;border-radius:10px;font:900 15px Impact,sans-serif;text-transform:uppercase;padding:7px 4px;margin-bottom:8px;word-break:break-word}
-.tg{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#2a2a14;color:var(--go);margin-bottom:4px}
-.tg.s{background:#2a1f3d;color:#c4b5fd}
-.xx{font:900 26px Impact,sans-serif}
-.bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:12px 0;font-size:12px;font-weight:800;line-height:26px}
-.bar i{font-style:normal;padding:0 10px;white-space:nowrap}
-.tk{border:2px dashed #7a6410;border-radius:16px;padding:12px;background:#1b1704}
+.mid{align-self:center;z-index:2;margin:0 -10px}
+.mid span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:400 20px var(--dsp);color:#1a1300;background:linear-gradient(135deg,#fde047,#f59e0b);border:2px solid #000;box-shadow:3px 3px 0 #000,0 0 20px rgba(250,204,21,.6)}
+.sd{position:relative;border:2px solid rgba(255,255,255,.1);border-radius:20px;background:linear-gradient(180deg,#1f1238,#120a22);padding:12px 6px;text-align:center;cursor:pointer;color:var(--tx);font:inherit;transition:transform .15s,box-shadow .2s,border-color .2s}
+.sd:not(:disabled):active{transform:scale(.96)}
+.sd.on{border-color:var(--go);box-shadow:0 0 0 2px rgba(250,204,21,.35),0 0 26px rgba(250,204,21,.55);transform:translateY(-2px)}
+.sd.win{border-color:#4ade80;background:linear-gradient(180deg,#0f4a24,#0a2a16);box-shadow:0 0 28px rgba(74,222,128,.6)}
+.sd.win:after{content:"🏆";position:absolute;top:-12px;right:-6px;font-size:24px;filter:drop-shadow(0 4px 6px #000)}
+.sd:disabled{cursor:default;opacity:.92}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 9px;display:grid;place-items:center;font:400 24px var(--dsp);letter-spacing:1px;background:radial-gradient(circle at 30% 25%,#fff3,transparent 55%),var(--c,#f97316);color:#fff;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 3px var(--c,#f97316),0 8px 18px rgba(0,0,0,.5);text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.nm{background:linear-gradient(#fde047,#eab308);color:#1a1300;border-radius:10px;font:400 15px var(--dsp);letter-spacing:.8px;text-transform:uppercase;padding:7px 4px;margin-bottom:8px;word-break:break-word;border:2px solid #000;box-shadow:2px 2px 0 #000}
+.tg{display:inline-block;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(250,204,21,.16);color:var(--go);margin-bottom:6px}
+.tg.s{background:rgba(167,139,250,.2);color:#c4b5fd}
+.xx{display:inline-block;font:400 26px var(--dsp);letter-spacing:1px;padding:2px 12px;border-radius:12px;background:#000;color:#4ade80;border:1.5px solid #4ade80;text-shadow:0 0 10px rgba(74,222,128,.8)}
+.bar{display:flex;height:28px;border-radius:99px;overflow:hidden;margin:14px 0;font-size:12px;font-weight:900;line-height:28px;border:2px solid rgba(0,0,0,.6);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.bar i{font-style:normal;padding:0 10px;white-space:nowrap;color:#fff;text-shadow:1px 1px 2px #000}
+.tk{border:2px dashed #b8860b;border-radius:18px;padding:12px;background:linear-gradient(180deg,#241a02,#150f01)}
 .tk b{font-size:17px}.mu{color:var(--mu);font-size:13px}
-input,select{width:100%;background:#0a160e;border:1px solid var(--bd);border-radius:12px;color:var(--tx);padding:11px;font:inherit;margin:4px 0}
-button.b{width:100%;border:0;border-radius:12px;padding:12px;font:800 15px system-ui;background:var(--ac);color:#04210e;cursor:pointer;margin-top:8px}
-button.b.s{background:#16301f;color:var(--tx)}button.b.r{background:transparent;border:1px solid var(--rd);color:#fca5a5}button.b:disabled{opacity:.45}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{flex:1;border:1px solid var(--bd);background:#0a160e;color:var(--tx);border-radius:10px;padding:8px;font-weight:700}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#050d08;border-top:1px solid var(--bd)}
-.nav button{flex:1;padding:12px;border:0;border-radius:12px;background:#10241a;color:var(--mu);font-weight:800}.nav button.on{background:var(--ac);color:#04210e}
-.msg{padding:10px;border-radius:12px;background:#16301f;margin:8px 0;font-size:14px}.err{background:#3b1212;color:#fecaca}
+input,select{width:100%;background:#0d0719;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx);padding:12px;font:inherit;margin:4px 0}
+input:focus,select:focus{outline:0;border-color:var(--go);box-shadow:0 0 0 3px rgba(250,204,21,.25)}
+button.b{width:100%;border:2px solid #000;border-radius:14px;padding:13px;font:400 18px var(--dsp);letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(90deg,#22c55e,#84cc16);color:#04210e;cursor:pointer;margin-top:8px;box-shadow:3px 4px 0 #000;transition:transform .1s,box-shadow .1s}
+button.b:active{transform:translate(2px,3px);box-shadow:1px 1px 0 #000}
+button.b.s{background:linear-gradient(90deg,#3b2470,#5b21b6);color:#fff}button.b.r{background:transparent;border:2px solid var(--rd);color:#fca5a5;box-shadow:none}button.b:disabled{opacity:.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{flex:1;border:1.5px solid var(--go);background:rgba(250,204,21,.1);color:var(--go);border-radius:12px;padding:9px;font-weight:900;cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,4,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1.5px solid var(--bd);z-index:5}
+.nav button{flex:1;padding:12px 6px;border:1.5px solid var(--bd);border-radius:14px;background:#190f2e;color:var(--mu);font-weight:900;cursor:pointer}
+.nav button.on{background:linear-gradient(90deg,#fde047,#f59e0b);color:#1a1300;border-color:#000;box-shadow:0 0 20px rgba(250,204,21,.5)}
+.msg{padding:12px;border-radius:14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);margin:8px 0;font-size:14px;font-weight:700}.err{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.6);color:#fecaca}
+.warn{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px;margin-bottom:12px;background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(124,58,237,.22));border:1.5px solid rgba(125,211,252,.55)}
+.warn .e{font-size:28px;line-height:1}.warn b{display:block;margin-bottom:2px}.warn p{margin:0;font-size:13px}.warn em{font-style:normal;font-weight:900;color:#fde047}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app"><div class="card mu" style="text-align:center">Cargando…</div></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
@@ -53,6 +83,12 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,que
 const app=initializeApp({apiKey:"AIzaSyATkIouVKXceuOjf3_vE-updM-MA9TLH_I",authDomain:"votafms-9ae3e.firebaseapp.com",projectId:"votafms-9ae3e",storageBucket:"votafms-9ae3e.firebasestorage.app",messagingSenderId:"704312633339",appId:"1:704312633339:web:658db9af17ad3ca3638d5e"});
 const auth=getAuth(app),db=getFirestore(app);
 const LIGAS=[['FMS España','#E8334A'],['FMS Argentina','#2563EB'],['FMS México','#16A34A'],['FMS Perú','#B91C1C'],['FMS Chile','#1D4ED8'],['FMS Colombia','#D97706'],['FMS Caribe','#0EA5E9'],['FMS Internacional','#52525B'],['FMS World Series','#7C3AED'],['Royale League','#D71920'],['FMS World Cup','#0EA5E9'],['Otra','#64748B']];
+const PIPS={1:[[12,12]],2:[[7,7],[17,17]],3:[[7,7],[12,12],[17,17]],4:[[7,7],[17,7],[7,17],[17,17]],5:[[7,7],[17,7],[12,12],[7,17],[17,17]],6:[[7,6.5],[17,6.5],[7,12],[17,12],[7,17.5],[17,17.5]]};
+const dado=(n,c)=>`<svg class="dc ${c}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#fff" stroke="#1a1300" stroke-width="1.6"/>${PIPS[n].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.9" fill="#1a1300"/>`).join('')}</svg>`;
+const dados=dado(5,'d1')+dado(3,'d2')+dado(6,'d3')+dado(2,'d4');
+const TK='🎲 Apuesta tus monedas · ⭐ Favorito paga poco · 🐺 Sorpresa paga mucho · 🏆 Gana quien acierta · 🪙 Mismas monedas que VotaFMS · ';
+const ticker=`<div class="tick"><div>${TK}${TK}</div></div>`;
+const aviso='<div class="warn"><span class="e">🔐</span><div><b>Usa tu MISMA cuenta de VotaFMS</b><p>Para que tus monedas se sincronicen, entra con el <em>mismo correo o Google</em> con el que juegas en VotaFMS. Con otra cuenta verás 0 monedas.</p></div></div>';
 const lc=n=>(LIGAS.find(x=>x[0]===n)||LIGAS[11])[1];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Math.floor(n||0).toLocaleString('es');
@@ -112,9 +148,9 @@ async function fin(id,w){const b=BAT.find(x=>x.id===id);if(!b)return;const lab=w
 /* ---------- pantalla ---------- */
 function cardH(b,adm){const my=MYB[b.id],P=sides(b),mx=Math.max(...P.map(x=>x[2])),mn=Math.min(...P.map(x=>x[2])),ab=b.st==='abierta'&&!(b.cierra&&Date.now()>b.cierra),sl=SEL[b.id]||{};
  const pill=b.st==='abierta'?(ab?'<span class="pill">🟢 ABIERTA'+(b.cierra?' · <span data-t="'+b.cierra+'"></span>':'')+'</span>':'<span class="pill c">⏳ TIEMPO AGOTADO</span>'):b.st==='cerrada'?'<span class="pill c">🔒 CERRADA · EN CURSO</span>':b.st==='fin'?'<span class="pill f">🏁 FINALIZADA</span>':'<span class="pill f">↩ ANULADA</span>';
- const cols={a:'#ef4466',e:'#64748b',b:'#a3922f'};
- const sd=P.map(([k,n,p])=>`<button class="sd${sl.side===k&&ab&&!my?' on':''}${my&&my.side===k?' on':''}${b.st==='fin'&&b.w===k?' win':''}" ${ab&&!my&&!adm?`onclick="pick('${b.id}','${k}')"`:'disabled'}><div class="av">${esc(n.slice(0,2).toUpperCase())}</div><div class="nm">${esc(n)}</div>${k==='e'?'':p===mx&&mx!==mn?'<div class="tg">⭐ Favorito</div>':p===mn&&mx!==mn?'<div class="tg s">🐺 Sorpresa</div>':'<div class="tg">Parejo</div>'}<div class="xx">x${mult(p).toFixed(2)}</div></button>`);
- const row=P.length===3?`<div class="vs t3">${sd.join('')}</div>`:`<div class="vs">${sd[0]}<div class="mid">VS</div>${sd[1]}</div>`;
+ const cols={a:'#ef4466',e:'#64748b',b:'#d4a017'};
+ const sd=P.map(([k,n,p])=>`<button class="sd${sl.side===k&&ab&&!my?' on':''}${my&&my.side===k?' on':''}${b.st==='fin'&&b.w===k?' win':''}" ${ab&&!my&&!adm?`onclick="pick('${b.id}','${k}')"`:'disabled'}><div class="av" style="--c:${cols[k]}">${esc(n.slice(0,2).toUpperCase())}</div><div class="nm">${esc(n)}</div>${k==='e'?'':p===mx&&mx!==mn?'<div class="tg">⭐ Favorito</div>':p===mn&&mx!==mn?'<div class="tg s">🐺 Sorpresa</div>':'<div class="tg">Parejo</div>'}<div class="xx">x${mult(p).toFixed(2)}</div></button>`);
+ const row=P.length===3?`<div class="vs t3">${sd.join('')}</div>`:`<div class="vs">${sd[0]}<div class="mid"><span>VS</span></div>${sd[1]}</div>`;
  const bar=`<div class="bar">${P.map(([k,n,p])=>`<i style="width:${p}%;background:${cols[k]}">${p}%</i>`).join('')}</div>`;
  let bot='';
  if(my){const won=my.st==='won',lost=my.st==='lost',nm=(P.find(x=>x[0]===my.side)||[0,'?'])[1];
@@ -130,7 +166,7 @@ function cardH(b,adm){const my=MYB[b.id],P=sides(b),mx=Math.max(...P.map(x=>x[2]
  return `<div class="card"><div class="ch"><span class="dot" style="background:${lc(b.lg)}">${esc((b.lg||'?').replace(/^FMS /,'').slice(0,2).toUpperCase())}</span><b>${esc(b.lg)}</b>${pill}</div>${row}${bar}${bot}${ad}</div>`}
 function draw(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&document.getElementById('app').contains(ae)){pend=true;return}pend=false;
  const el=document.getElementById('app');
- if(!U){el.innerHTML=`<div class="top"><span class="lg">VOTAFMS</span></div><div class="ban"><b class="hd">Apuestas</b><span>Entra con tu cuenta de VotaFMS para apostar tus monedas.</span></div><div class="card"><input id="em" type="email" placeholder="Correo" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="b" id="bl">Entrar</button><button class="b s" id="bg">Entrar con Google</button>${err?`<div class="msg err">${esc(err)}</div>`:''}</div>`;
+ if(!U){el.innerHTML=`<div class="top"><span class="lg">🎲 VOTAFMS</span></div><div class="ban">${dados}<b class="hd">Apuestas</b><span>Elige quién gana y multiplica tus monedas. ¡Cuanto menos favorito, más pagas!</span></div>${ticker}${aviso}<div class="card"><input id="em" type="email" placeholder="Correo" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="b" id="bl">Entrar</button><button class="b s" id="bg">Entrar con Google</button>${err?`<div class="msg err">${esc(err)}</div>`:''}</div>`;
   document.getElementById('bl').onclick=login;document.getElementById('bg').onclick=google;return}
  const act=Object.values(MYB).filter(t=>t.st==='open').length,net=ME.net||0;
  let body='';
@@ -138,9 +174,9 @@ function draw(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&doc
  else{const L=BAT.filter(b=>filt==='abierta'?b.st==='abierta':filt==='cerrada'?b.st==='cerrada':b.st==='fin'||b.st==='anulada');
   body=`<div class="row"><div class="st"><b>${act}</b><small>activas</small></div><div class="st"><b style="color:${net<0?'var(--rd)':'var(--ac)'}">${net>=0?'+':''}${num(net)}</b><small>neto 🪙</small></div></div>
 <div class="nav" style="position:static;padding:10px 0;background:none;border:0">${[['abierta','Abiertas'],['cerrada','En curso'],['fin','Finalizadas']].map(([k,t])=>`<button class="${filt===k?'on':''}" onclick="setF('${k}')">${t} ${BAT.filter(b=>k==='fin'?(b.st==='fin'||b.st==='anulada'):b.st===k).length}</button>`).join('')}</div>${L.map(b=>cardH(b,false)).join('')||'<div class="card mu" style="text-align:center">🎲 No hay batallas aquí todavía.</div>'}`}
- el.innerHTML=`<div class="top"><span class="lg">VOTAFMS</span><span class="coin">🪙 ${ME.nodoc||ME.base==null?'—':num(bal())}</span><button class="b s" style="width:auto;margin:0;padding:8px 12px" onclick="out()">Salir</button></div>
-<div class="ban"><b class="hd">Apuestas</b><span>Elige quién gana. Cuanto menos favorito, ¡más monedas te llevas! 🎲</span></div>
-${ME.nodoc||ME.base==null?'<div class="msg">Abre VotaFMS una vez con esta cuenta para sincronizar tus monedas y vuelve aquí.</div>':''}${msg?`<div class="msg">${esc(msg)}</div>`:''}${err?`<div class="msg err">${esc(err)}</div>`:''}${body}
+ el.innerHTML=`<div class="top"><span class="lg">🎲 VOTAFMS</span><span class="coin">🪙 ${ME.nodoc||ME.base==null?'—':num(bal())}</span><button class="b s" style="width:auto;margin:0;padding:8px 12px" onclick="out()">Salir</button></div>
+<div class="ban">${dados}<b class="hd">Apuestas</b><span>Elige quién gana. Cuanto menos favorito, ¡más monedas te llevas! 🎲</span></div>${ticker}
+${ME.nodoc||ME.base==null?'<div class="msg">Abre VotaFMS una vez con esta misma cuenta para sincronizar tus monedas y vuelve aquí.</div>':''}${msg?`<div class="msg">${esc(msg)}</div>`:''}${err?`<div class="msg err">${esc(err)}</div>`:''}${body}
 ${ADM?`<div class="nav"><button class="${tab==='ap'?'on':''}" onclick="setT('ap')">🎲 Apuestas</button><button class="${tab==='ad'?'on':''}" onclick="setT('ad')">🛠 Administrador</button></div>`:''}`;tick()}
 function tick(){document.querySelectorAll('[data-t]').forEach(s=>{const r=Math.max(0,Math.round((+s.dataset.t-Date.now())/1000));s.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0')})}
 setInterval(tick,1000);
