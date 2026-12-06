@@ -95,6 +95,10 @@ button.b.s{background:linear-gradient(90deg,#3b2470,#5b21b6);color:#fff}button.b
 .bu{flex:1;min-width:0;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bu i{font-style:normal;color:var(--go);font-weight:700}
 .bs{max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fde047;font-weight:800}
 .bm{font-weight:900;white-space:nowrap}.ok{color:#4ade80;font-weight:900}.ko{color:#fb7185;font-weight:900}
+.lgs{display:flex;flex-direction:column;line-height:1;min-width:0}.lgs small{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--mu);margin-bottom:2px}.lgs .lgt{font-size:27px}
+.vlink{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 6px;border-radius:14px;border:1.5px solid #000;background:linear-gradient(90deg,#22d3ee,#38bdf8);color:#04202a;text-decoration:none;box-shadow:0 0 18px rgba(34,211,238,.45)}
+.vlink svg{flex:none}.vlink span{display:flex;flex-direction:column;line-height:1.1;text-align:left;min-width:0}.vlink b{font-size:14px;font-weight:900}.vlink small{font-size:11px;font-weight:800;opacity:.85;white-space:nowrap}
+.vl2{margin-top:4px;padding:12px;justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app"><div class="card mu" style="text-align:center">Cargando…</div></div>
 <script type="module">
@@ -111,6 +115,8 @@ const dados='<div class="dr">'+dado(5,'d1')+dado(3,'d2')+dado(6,'d3')+dado(2,'d4
 const TK='🎲 Apuesta tus monedas · ⭐ Favorito paga poco · 🐺 Sorpresa paga mucho · 🏆 Gana quien acierta · 🪙 Mismas monedas que VotaFMS · ';
 const tickerH=()=>`<div class="tick"><div class="tr" style="animation-delay:-${((Date.now()/1000)%24).toFixed(2)}s"><span>${TK}</span><span>${TK}</span></div></div>`;
 const aviso='<div class="warn"><span class="e">🔐</span><div><b>Usa tu MISMA cuenta de VotaFMS</b><p>Para que tus monedas se sincronicen, entra con el <em>mismo correo o Google</em> con el que juegas en VotaFMS. Con otra cuenta verás 0 monedas.</p></div></div>';
+const VOTA_URL='https://votafms.github.io/votafms/';
+const MIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
 const lc=n=>(LIGAS.find(x=>x[0]===n)||LIGAS[11])[1];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Math.floor(n||0).toLocaleString('es');
@@ -247,7 +253,7 @@ function cardH(b,adm){const my=MYB[b.id],P=sides(b),mx=Math.max(...P.map(x=>x[2]
  return `<div class="card"><div class="ch"><span class="dot" style="background:${lc(b.lg)}">${esc((b.lg||'?').replace(/^FMS /,'').slice(0,2).toUpperCase())}</span><b>${esc(b.lg)}</b>${pill}</div>${row}${bar}${bot}${btH(b,ab,adm)}${ad}</div>`}
 function draw(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&document.getElementById('app').contains(ae)){pend=true;return}pend=false;
  const el=document.getElementById('app');
- if(!U){el.innerHTML=`<div class="top"><span class="lg">${dado(5,'lgd')}<span class="lgt">VOTAFMS</span></span></div><div class="ban">${dados}<b class="hd">Apuestas</b><span>Elige quién gana y multiplica tus monedas. ¡Cuanto menos favorito, más pagas!</span></div>${tickerH()}${aviso}<div class="card"><input id="em" type="email" placeholder="Correo" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="b" id="bl">Entrar</button><button class="b s" id="bg">Entrar con Google</button>${err?`<div class="msg err">${esc(err)}</div>`:''}</div>`;
+ if(!U){el.innerHTML=`<div class="top"><span class="lg">${dado(5,'lgd')}<span class="lgs"><small>VOTAFMS</small><span class="lgt">APUESTAS</span></span></span></div><div class="ban">${dados}<b class="hd">Apuestas</b><span>Elige quién gana y multiplica tus monedas. ¡Cuanto menos favorito, más pagas!</span></div>${tickerH()}${aviso}<div class="card"><input id="em" type="email" placeholder="Correo" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="b" id="bl">Entrar</button><button class="b s" id="bg">Entrar con Google</button>${err?`<div class="msg err">${esc(err)}</div>`:''}</div><a class="vlink vl2" href="${VOTA_URL}">${MIC}<span><b>VotaFMS</b><small>↩ volver a votar batallas</small></span></a>`;
   document.getElementById('bl').onclick=login;document.getElementById('bg').onclick=google;return}
  const act=Object.values(MYB).filter(t=>t.st==='open').length,net=ME.net||0;
  let body='';
@@ -255,10 +261,10 @@ function draw(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&doc
  else{const L=BAT.filter(b=>filt==='abierta'?b.st==='abierta':filt==='cerrada'?b.st==='cerrada':b.st==='fin'||b.st==='anulada');
   body=`<div class="row"><div class="st"><b>${act}</b><small>activas</small></div><div class="st"><b style="color:${net<0?'var(--rd)':'var(--ac)'}">${net>=0?'+':''}${num(net)}</b><small>neto 🪙</small></div></div>
 <div class="nav" style="position:static;padding:10px 0;background:none;border:0">${[['abierta','Abiertas'],['cerrada','En curso'],['fin','Finalizadas']].map(([k,t])=>`<button class="${filt===k?'on':''}" onclick="setF('${k}')">${t} ${BAT.filter(b=>k==='fin'?(b.st==='fin'||b.st==='anulada'):b.st===k).length}</button>`).join('')}</div>${L.map(b=>cardH(b,false)).join('')||'<div class="card mu" style="text-align:center">🎲 No hay batallas aquí todavía.</div>'}`}
- el.innerHTML=`<div class="top"><span class="lg">${dado(5,'lgd')}<span class="lgt">VOTAFMS</span></span><span class="coin">🪙 ${ME.nodoc||ME.base==null?'—':num(bal())}</span><button class="b s" style="width:auto;margin:0;padding:8px 12px" onclick="out()">Salir</button></div>
+ el.innerHTML=`<div class="top"><span class="lg">${dado(5,'lgd')}<span class="lgs"><small>VOTAFMS</small><span class="lgt">APUESTAS</span></span></span><span class="coin">🪙 ${ME.nodoc||ME.base==null?'—':num(bal())}</span><button class="b s" style="width:auto;margin:0;padding:8px 12px" onclick="out()">Salir</button></div>
 <div class="ban">${dados}<b class="hd">Apuestas</b><span>Elige quién gana. Cuanto menos favorito, ¡más monedas te llevas! 🎲</span></div>${tickerH()}
 ${ME.nodoc||ME.base==null?'<div class="msg">Abre VotaFMS una vez con esta misma cuenta para sincronizar tus monedas y vuelve aquí.</div>':''}${msg?`<div class="msg">${esc(msg)}</div>`:''}${err?`<div class="msg err">${esc(err)}</div>`:''}${body}
-${ADM?`<div class="nav"><button class="${tab==='ap'?'on':''}" onclick="setT('ap')">🎲 Apuestas</button><button class="${tab==='ad'?'on':''}" onclick="setT('ad')">🛠 Administrador</button></div>`:''}`;tick();try{drUpd()}catch(e){}}
+<div class="nav"><button class="${tab==='ap'?'on':''}" onclick="setT('ap')">🎲 Apuestas</button>${ADM?`<button class="${tab==='ad'?'on':''}" onclick="setT('ad')">🛠 Admin</button>`:''}<a class="vlink" href="${VOTA_URL}">${MIC}<span><b>VotaFMS</b><small>↩ votar batallas</small></span></a></div>`;tick();try{drUpd()}catch(e){}}
 function tick(){document.querySelectorAll('[data-t]').forEach(s=>{const r=Math.max(0,Math.round((+s.dataset.t-Date.now())/1000));s.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0')})}
 setInterval(tick,1000);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))draw()},150));
